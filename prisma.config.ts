@@ -1,5 +1,5 @@
 import "dotenv/config";
-import { defineConfig, env } from "prisma/config";
+import { defineConfig } from "prisma/config";
 
 export default defineConfig({
   schema: "prisma/schema.prisma",
@@ -7,6 +7,8 @@ export default defineConfig({
     path: "prisma/migrations",
   },
   datasource: {
-    url: env("DATABASE_URL"),
+    // Plain process.env (not Prisma's env()) so `prisma generate` still works
+    // during a build where the database isn't connected yet.
+    url: process.env.DATABASE_URL ?? "",
   },
 });
