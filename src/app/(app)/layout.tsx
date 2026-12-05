@@ -3,11 +3,14 @@ import { DesktopNav, MobileNav } from "@/components/app-nav";
 import { Logo } from "@/components/logo";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { UserMenu } from "@/components/user-menu";
+import { isOwnerEmail } from "@/lib/owner";
 import { requireUser } from "@/lib/session";
 
 async function AccountButton() {
   const user = await requireUser();
-  return <UserMenu name={user.name} email={user.email} image={user.image} />;
+  return (
+    <UserMenu name={user.name} email={user.email} image={user.image} isOwner={isOwnerEmail(user.email)} />
+  );
 }
 
 export default function AppLayout({ children }: { children: React.ReactNode }) {

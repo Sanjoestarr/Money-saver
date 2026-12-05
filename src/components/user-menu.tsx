@@ -1,6 +1,6 @@
 "use client";
 
-import { LogOutIcon, SettingsIcon } from "lucide-react";
+import { LayoutDashboardIcon, LogOutIcon, SettingsIcon, ShieldCheckIcon } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -30,10 +30,15 @@ export function UserMenu({
   name,
   email,
   image,
+  isOwner = false,
+  inOwnerArea = false,
 }: {
   name: string;
   email: string;
   image?: string | null;
+  /** Only true for the site owner — decided on the server, never in the browser. */
+  isOwner?: boolean;
+  inOwnerArea?: boolean;
 }) {
   const router = useRouter();
 
@@ -66,6 +71,16 @@ export function UserMenu({
           </DropdownMenuLabel>
         </DropdownMenuGroup>
         <DropdownMenuSeparator />
+        {isOwner &&
+          (inOwnerArea ? (
+            <DropdownMenuItem render={<Link href="/dashboard" />}>
+              <LayoutDashboardIcon /> Back to my money
+            </DropdownMenuItem>
+          ) : (
+            <DropdownMenuItem render={<Link href="/admin" />}>
+              <ShieldCheckIcon /> Owner dashboard
+            </DropdownMenuItem>
+          ))}
         <DropdownMenuItem render={<Link href="/settings" />}>
           <SettingsIcon /> Settings
         </DropdownMenuItem>

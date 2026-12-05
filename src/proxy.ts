@@ -3,7 +3,7 @@ import { NextResponse, type NextRequest } from "next/server";
 
 // Fast first check: only looks at whether a login cookie exists.
 // The real check (is the session valid?) happens on the server in requireUser().
-const protectedPaths = ["/dashboard", "/transactions", "/budgets", "/goals", "/settings"];
+const protectedPaths = ["/dashboard", "/transactions", "/budgets", "/goals", "/settings", "/admin"];
 const authPaths = ["/login", "/signup"];
 
 export function proxy(request: NextRequest) {
@@ -30,6 +30,7 @@ export const config = {
     "/budgets/:path*",
     "/goals/:path*",
     "/settings/:path*",
+    "/admin/:path*",
     "/login",
     "/signup",
   ],
