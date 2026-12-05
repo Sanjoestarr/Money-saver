@@ -9,8 +9,23 @@ const googleClientSecret = process.env.GOOGLE_CLIENT_SECRET;
 
 export const googleEnabled = Boolean(googleClientId && googleClientSecret);
 
+// Vercel gives each deployment extra addresses besides the main one.
+// Logins from those must be allowed too, but only for THIS project.
+const vercelOrigins = [
+  process.env.VERCEL_URL,
+  process.env.VERCEL_BRANCH_URL,
+  process.env.VERCEL_PROJECT_PRODUCTION_URL,
+]
+  .filter(Boolean)
+  .map((host) => `https://${host}`);
+
 export const auth = betterAuth({
   database: prismaAdapter(db, { provider: "postgresql" }),
+
+  trustedOrigins: [
+    ...vercelOrigins,
+    "https://money-saver-*-jingsans-projects.vercel.app",
+  ],
 
   emailAndPassword: {
     enabled: true,
