@@ -1,40 +1,57 @@
 import type { Metadata } from "next";
+import { io } from "next/cache";
 import { Suspense } from "react";
+import { DashboardView } from "@/components/app/dashboard-view";
+import { DashboardSkeleton } from "@/components/app/skeletons";
+import { currentMonth, monthLabel, shiftMonth } from "@/lib/format";
+import { getUserContext } from "@/lib/page-data";
 import {
-  Card,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
-import { requireUser } from "@/lib/session";
+  getBudgets,
+  getCategories,
+  getGoals,
+  getMonthTotals,
+  getMonthlyTrend,
+  getRecentTransactions,
+} from "@/lib/queries";
 
 export const metadata: Metadata = { title: "Dashboard · Money Saver" };
 
-async function Greeting() {
-  const user = await requireUser();
-  const firstName = user.name?.split(" ")[0] || "there";
+async function Content() {
+  const user = await getUserContext();
+  await io(); // read "today" per request
+  const month = currentMonth();
+  const [totals, previous, trend, budgets, goals, recent, categories] = await Promise.all([
+    getMonthTotals(user.id, month),
+    getMonthTotals(user.id, shiftMonth(month, -1)),
+    getMonthlyTrend(user.id, month, 6),
+    getBudgets(user.id, month),
+    getGoals(user.id),
+    getRecentTransactions(user.id, 6),
+    getCategories(user.id),
+  ]);
+
   return (
-    <h1 className="text-2xl font-semibold tracking-tight">
-      Hi {firstName} 👋
-    </h1>
+    <DashboardView
+      data={{
+        firstName: user.name.split(" ")[0] || "there",
+        currency: user.currency,
+        monthLabel: monthLabel(month),
+        totals,
+        previous: { income: previous.income, expense: previous.expense },
+        trend,
+        budgets,
+        goals,
+        recent,
+        categories,
+      }}
+    />
   );
 }
 
 export default function DashboardPage() {
   return (
-    <div className="flex flex-col gap-6">
-      <Suspense fallback={<div className="h-8 w-40 rounded bg-muted" />}>
-        <Greeting />
-      </Suspense>
-      <Card>
-        <CardHeader>
-          <CardTitle>Your dashboard is coming soon</CardTitle>
-          <CardDescription>
-            You&apos;re logged in. Transactions, budgets, savings goals and
-            charts will appear here in the next phases.
-          </CardDescription>
-        </CardHeader>
-      </Card>
-    </div>
+    <Suspense fallback={<DashboardSkeleton />}>
+      <Content />
+    </Suspense>
   );
 }

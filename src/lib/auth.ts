@@ -1,6 +1,7 @@
 import { betterAuth } from "better-auth";
 import { prismaAdapter } from "better-auth/adapters/prisma";
 import { nextCookies } from "better-auth/next-js";
+import { DEFAULT_CATEGORIES } from "@/lib/categories";
 import { db } from "@/lib/db";
 
 const googleClientId = process.env.GOOGLE_CLIENT_ID;
@@ -29,7 +30,21 @@ export const auth = betterAuth({
 
   user: {
     additionalFields: {
-      currency: { type: "string", defaultValue: "USD", input: false },
+      currency: { type: "string", defaultValue: "MYR", input: false },
+    },
+  },
+
+  // Give every new account a ready-made set of categories.
+  databaseHooks: {
+    user: {
+      create: {
+        after: async (user) => {
+          await db.category.createMany({
+            data: DEFAULT_CATEGORIES.map((c) => ({ ...c, userId: user.id })),
+            skipDuplicates: true,
+          });
+        },
+      },
     },
   },
 

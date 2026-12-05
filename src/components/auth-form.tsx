@@ -65,9 +65,9 @@ export function AuthForm({
   }
 
   return (
-    <Card className="w-full max-w-sm">
+    <Card className="w-full rounded-3xl bg-card/90 shadow-2xl shadow-primary/10 backdrop-blur">
       <CardHeader>
-        <CardTitle className="text-xl">
+        <CardTitle className="text-2xl font-bold tracking-tight">
           {isSignup ? "Create your account" : "Welcome back"}
         </CardTitle>
         <CardDescription>
@@ -84,6 +84,7 @@ export function AuthForm({
               type="button"
               variant="outline"
               size="lg"
+              className="h-11 rounded-full"
               onClick={handleGoogle}
               disabled={loading}
             >
@@ -101,7 +102,7 @@ export function AuthForm({
           {isSignup && (
             <div className="flex flex-col gap-2">
               <Label htmlFor="name">Name</Label>
-              <Input id="name" name="name" autoComplete="name" required />
+              <Input id="name" name="name" autoComplete="name" className="h-10" required />
             </div>
           )}
           <div className="flex flex-col gap-2">
@@ -111,6 +112,7 @@ export function AuthForm({
               name="email"
               type="email"
               autoComplete="email"
+              className="h-10"
               required
             />
           </div>
@@ -122,6 +124,7 @@ export function AuthForm({
               type="password"
               autoComplete={isSignup ? "new-password" : "current-password"}
               minLength={8}
+              className="h-10"
               required
             />
             {isSignup && (
@@ -130,7 +133,7 @@ export function AuthForm({
               </p>
             )}
           </div>
-          <Button type="submit" size="lg" disabled={loading}>
+          <Button type="submit" size="lg" className="h-11 rounded-full text-base" disabled={loading}>
             {loading ? "Please wait..." : isSignup ? "Sign up" : "Log in"}
           </Button>
         </form>

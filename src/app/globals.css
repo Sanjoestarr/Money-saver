@@ -18,6 +18,9 @@
   --color-sidebar-primary: var(--sidebar-primary);
   --color-sidebar-foreground: var(--sidebar-foreground);
   --color-sidebar: var(--sidebar);
+  --color-income: var(--income);
+  --color-expense: var(--expense);
+  --color-warning: var(--warning);
   --color-chart-5: var(--chart-5);
   --color-chart-4: var(--chart-4);
   --color-chart-3: var(--chart-3);
@@ -49,72 +52,81 @@
 }
 
 :root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
+  /* Money Saver theme: calm teal on a soft, slightly warm canvas */
+  --background: oklch(0.985 0.004 170);
+  --foreground: oklch(0.2 0.02 200);
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
+  --card-foreground: oklch(0.2 0.02 200);
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --radius: 0.625rem;
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
+  --popover-foreground: oklch(0.2 0.02 200);
+  --primary: oklch(0.6 0.12 170);
+  --primary-foreground: oklch(0.99 0.01 170);
+  --secondary: oklch(0.955 0.02 170);
+  --secondary-foreground: oklch(0.35 0.06 175);
+  --muted: oklch(0.96 0.006 170);
+  --muted-foreground: oklch(0.52 0.02 200);
+  --accent: oklch(0.95 0.03 170);
+  --accent-foreground: oklch(0.35 0.07 175);
+  --destructive: oklch(0.6 0.2 25);
+  --border: oklch(0.92 0.008 170);
+  --input: oklch(0.9 0.01 170);
+  --ring: oklch(0.6 0.12 170);
+  /* semantic money colours */
+  --income: oklch(0.6 0.13 160);
+  --expense: oklch(0.63 0.17 30);
+  --warning: oklch(0.75 0.15 75);
+  /* chart palette */
+  --chart-1: oklch(0.6 0.12 170);
+  --chart-2: oklch(0.7 0.14 75);
+  --chart-3: oklch(0.6 0.14 260);
+  --chart-4: oklch(0.65 0.17 30);
+  --chart-5: oklch(0.62 0.15 320);
+  --radius: 0.875rem;
+  --sidebar: oklch(0.985 0.004 170);
+  --sidebar-foreground: oklch(0.2 0.02 200);
+  --sidebar-primary: oklch(0.6 0.12 170);
+  --sidebar-primary-foreground: oklch(0.99 0.01 170);
+  --sidebar-accent: oklch(0.95 0.03 170);
+  --sidebar-accent-foreground: oklch(0.35 0.07 175);
+  --sidebar-border: oklch(0.92 0.008 170);
+  --sidebar-ring: oklch(0.6 0.12 170);
 }
 
 .dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+  --background: oklch(0.16 0.012 200);
+  --foreground: oklch(0.96 0.006 170);
+  --card: oklch(0.205 0.014 200);
+  --card-foreground: oklch(0.96 0.006 170);
+  --popover: oklch(0.22 0.014 200);
+  --popover-foreground: oklch(0.96 0.006 170);
+  --primary: oklch(0.72 0.13 168);
+  --primary-foreground: oklch(0.18 0.03 180);
+  --secondary: oklch(0.27 0.03 185);
+  --secondary-foreground: oklch(0.9 0.04 170);
+  --muted: oklch(0.25 0.014 200);
+  --muted-foreground: oklch(0.7 0.015 190);
+  --accent: oklch(0.28 0.035 180);
+  --accent-foreground: oklch(0.92 0.04 170);
+  --destructive: oklch(0.7 0.17 25);
+  --border: oklch(1 0 0 / 9%);
+  --input: oklch(1 0 0 / 14%);
+  --ring: oklch(0.72 0.13 168);
+  --income: oklch(0.74 0.14 160);
+  --expense: oklch(0.72 0.15 30);
+  --warning: oklch(0.8 0.14 80);
+  --chart-1: oklch(0.72 0.13 168);
+  --chart-2: oklch(0.8 0.14 80);
+  --chart-3: oklch(0.7 0.13 260);
+  --chart-4: oklch(0.72 0.15 30);
+  --chart-5: oklch(0.72 0.14 320);
+  --sidebar: oklch(0.205 0.014 200);
+  --sidebar-foreground: oklch(0.96 0.006 170);
+  --sidebar-primary: oklch(0.72 0.13 168);
+  --sidebar-primary-foreground: oklch(0.18 0.03 180);
+  --sidebar-accent: oklch(0.28 0.035 180);
+  --sidebar-accent-foreground: oklch(0.92 0.04 170);
+  --sidebar-border: oklch(1 0 0 / 9%);
+  --sidebar-ring: oklch(0.72 0.13 168);
 }
 
 @layer base {
@@ -127,4 +139,44 @@
   html {
     @apply font-sans;
   }
+}
+
+/* Smooth colour change when switching light/dark */
+@layer base {
+  html.theme-transition,
+  html.theme-transition *,
+  html.theme-transition *::before,
+  html.theme-transition *::after {
+    transition:
+      background-color 300ms ease,
+      border-color 300ms ease,
+      color 300ms ease,
+      fill 300ms ease !important;
+  }
+  ::selection {
+    @apply bg-primary/25;
+  }
+}
+
+/* Soft animated background glow used on the landing and auth pages */
+@keyframes blob {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(30px, -40px) scale(1.08); }
+  66% { transform: translate(-25px, 20px) scale(0.95); }
+}
+.animate-blob {
+  animation: blob 14s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-blob { animation: none; }
+}
+
+
+@keyframes wave {
+  0%, 60%, 100% { transform: rotate(0deg); }
+  10%, 30% { transform: rotate(14deg); }
+  20% { transform: rotate(-8deg); }
+  40% { transform: rotate(-4deg); }
+  50% { transform: rotate(10deg); }
 }
