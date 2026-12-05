@@ -6,7 +6,12 @@ import { PrismaClient } from "@/generated/prisma/client";
 const globalForPrisma = globalThis as unknown as { prisma?: PrismaClient };
 
 function createClient() {
-  const adapter = new PrismaPg({ connectionString: process.env.DATABASE_URL });
+  // On Vercel, prefer the pooled connection: it handles many short-lived
+  // serverless requests without running out of database connections.
+  // Migrations (prisma.config.ts) still use the direct DATABASE_URL.
+  const connectionString =
+    process.env.DATABASE_URL_POOLED ?? process.env.DATABASE_URL;
+  const adapter = new PrismaPg({ connectionString });
   return new PrismaClient({ adapter });
 }
 
